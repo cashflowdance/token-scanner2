@@ -3,7 +3,6 @@ import asyncio
 from typing import Optional, Dict, Any, Callable
 from loguru import logger
 from axiomtradeapi import AxiomTradeClient, AxiomTradeWebSocketClient
-from axiomtradeapi.auth.login import AxiomAuth
 
 
 class AxiomAPIClient:
@@ -36,12 +35,15 @@ class AxiomAPIClient:
     async def initialize_websocket(self) -> None:
         """Initialize WebSocket client."""
         try:
-            # Create auth manager, set tokens, then ensure valid authentication
-            auth_manager = AxiomAuth()
-            auth_manager.access_token = self.access_token
-            auth_manager.refresh_token = self.refresh_token
-            auth_manager.ensure_valid_authentication()
+            # Create a simple auth object with token attributes
+            class SimpleAuth:
+                def __init__(self, access_token: str, refresh_token: str):
+                    self.access_token = access_token
+                    self.refresh_token = refresh_token
             
+            auth_manager = SimpleAuth(self.access_token, self.refresh_token)
+            
+            # Initialize WebSocket client
             self.ws_client = AxiomTradeWebSocketClient(auth_manager)
             logger.info("Axiom WebSocket client initialized")
         except Exception as e:
