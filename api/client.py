@@ -36,11 +36,11 @@ class AxiomAPIClient:
     async def initialize_websocket(self) -> None:
         """Initialize WebSocket client."""
         try:
-            auth_manager = AxiomAuth(
-                token=self.access_token,
+            # Try direct initialization with tokens
+            self.ws_client = AxiomTradeWebSocketClient(
+                access_token=self.access_token,
                 refresh_token=self.refresh_token,
             )
-            self.ws_client = AxiomTradeWebSocketClient(auth_manager)
             logger.info("Axiom WebSocket client initialized")
         except Exception as e:
             logger.error(f"Failed to initialize WebSocket client: {e}")
