@@ -37,7 +37,7 @@ class AxiomAPIClient:
         """Initialize WebSocket client."""
         try:
             auth_manager = AxiomAuth(
-                auth_token=self.access_token,
+                token=self.access_token,
                 refresh_token=self.refresh_token,
             )
             self.ws_client = AxiomTradeWebSocketClient(auth_manager)
